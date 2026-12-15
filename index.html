@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuis SPKN 2026</title>
-<meta name="description" content="10 soal pilihan ganda tentang dasar-dasar Peraturan BPK Nomor 1 Tahun 2026 yang telah diubah dengan Peraturan BPK No 7 Tahun 2026. Tiap jawaban benar bernilai 10 poin, jadi nilai tertinggi 100. Setiap jawaban langsung diberi pembahasan singkat.">
+<meta name="description" content="Uji pemahaman Anda tentang dasar-dasar SPKN 2026 (Peraturan BPK Nomor 1 Tahun 2026 sebagaimana telah diubah dengan Peraturan BPK Nomor 7 Tahun 2026) melalui 10 soal pilihan ganda, lengkap dengan pembahasan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .btn.alt{background:#fff;color:var(--ink)}
 
 .hero h1{font-size:42px;margin-bottom:12px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
-.hero p{color:var(--ink);margin:0 0 24px}
+.hero p{color:var(--ink);margin:0 0 12px}
+.hero p:last-of-type{margin-bottom:24px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 
 .bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:14px}
@@ -88,8 +89,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   position:fixed;
   left:50%;
   top:45%;
-  width:min(310px, 74vw);
-  aspect-ratio:260/88;
+  width:min(340px, 84vw);
+  aspect-ratio:3113/790;
   pointer-events:none;
   z-index:60;
   will-change:transform,opacity;
@@ -117,39 +118,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 </head>
 <body>
 
-<!-- Definisi Logo SPKN 2026 transparan (tanpa background box) -->
+<!-- Logo SPKN 2026: geometri dari file logo resmi, disederhanakan (±7 KB), tanpa background -->
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
-    <linearGradient id="spkn-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#d97706"/>
-    </linearGradient>
-    <radialGradient id="spkn-orb" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
-    </radialGradient>
-    <symbol id="spkn-logo" viewBox="0 0 260 88">
-      <!-- Lengkungan emas atas & bola emas kanan atas -->
-      <path d="M46 18C92 3 148 2 188 12L185 16C146 8 92 9 46 18Z" fill="url(#spkn-gold)" stroke="#1f1747" stroke-width="1.2" paint-order="stroke"/>
-      <circle cx="196" cy="14" r="7.5" fill="url(#spkn-orb)" stroke="#1f1747" stroke-width="1.2"/>
-      <!-- Lengkungan bulan sabit emas kiri -->
-      <path d="M26 33C6 48 5 69 29 74C45 77 65 73 80 66C61 71 43 72 31 67C16 61 18 47 32 36Z" fill="url(#spkn-gold)" stroke="#1f1747" stroke-width="1.2" paint-order="stroke"/>
-      <!-- Huruf SP -->
-      <text x="54" y="60" fill="#ffffff" stroke="#1f1747" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-style="italic" font-size="42" letter-spacing="1">SP</text>
-      <!-- Huruf K geometris emas -->
-      <g fill="url(#spkn-gold)" stroke="#1f1747" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">
-        <polygon points="126,29 135,29 128,60 119,60"/>
-        <polygon points="133,44 152,29 161,29 140,45"/>
-        <polygon points="133,45 140,44 151,60 141,60"/>
-      </g>
-      <!-- Huruf N -->
-      <text x="159" y="60" fill="#ffffff" stroke="#1f1747" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-style="italic" font-size="42">N</text>
-      <!-- Garis horizontal emas bawah & segitiga tengah -->
-      <line x1="12" y1="79" x2="120" y2="79" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
-      <polygon points="125,77 135,77 130,84" fill="#d97706"/>
-      <line x1="140" y1="79" x2="248" y2="79" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+    <radialGradient id="spkn-orb" gradientUnits="userSpaceOnUse" cx="1587" cy="115" r="76"><stop offset="0" stop-color="#fff"/><stop offset=".1" stop-color="#f8e4bb"/><stop offset=".25" stop-color="#f4d696"/><stop offset=".5" stop-color="#efc469"/><stop offset=".75" stop-color="#ebb747"/><stop offset="1" stop-color="#e8ac2c"/></radialGradient>
+    <symbol id="spkn-logo" viewBox="0 0 3113 790" fill-rule="evenodd">
+      <g fill="#e8ac2c"><path d="M617,194C628,193 709,171 726,167C903,122 1141,73 1322,76C1479,78 1525,122 1545,127C1550,111 1554,107 1564,98C1552,85 1485,66 1460,60C1271,15 910,97 724,157C706,163 687,169 669,175C657,179 627,188 617,194Z"/><path d="M731,616C724,618 711,621 703,623C643,637 557,653 498,659C413,668 325,669 247,648C185,631 95,591 116,508C131,451 183,408 229,380C254,365 248,374 251,344C239,347 208,365 196,372C150,399 95,442 69,491C15,592 104,650 180,676C266,706 379,707 474,690C521,682 565,673 609,659C628,653 720,625 731,616Z"/></g>
+      <path fill="#f5ae1a" d="M1054,381L1059,375 1054,381C1052,383 1050,385 1049,386C1047,387 1047,388 1045,388C1041,390 1049,390 1043,388L1041,395C1044,393 1042,393 1044,397L1125,573 1214,573 1211,568 1043,391 1135,392 1215,306C1228,291 1242,276 1255,262C1258,260 1293,224 1292,220C1291,221 1291,221 1289,222L1058,380C1057,381 1056,382 1055,382C1052,384 1053,386 1051,384L1054,381ZM1054,381ZM1210,564L1211,565 1210,564Z"/>
+      <g fill="#fff" stroke="#1f1747" stroke-width="26" stroke-linejoin="round" paint-order="stroke"><path d="M238,573C286,574 336,573 383,573C434,573 471,578 510,554C538,538 561,511 573,472C586,424 573,386 541,368C491,338 396,363 378,349C361,336 365,298 416,298L599,298C609,298 608,299 610,290C615,271 628,235 630,220C585,219 541,219 497,220C456,220 408,215 372,228C299,254 265,339 295,392C302,405 315,415 330,423C356,436 417,432 452,432C474,432 492,435 490,460C488,476 473,491 457,493C443,496 409,494 392,494C348,494 304,494 260,494L238,573Z"/><path d="M648,298C694,298 740,298 785,298C802,298 836,295 848,301C864,309 869,328 862,348C846,392 803,383 762,383C718,383 671,382 627,384L578,573 660,572 690,461C723,462 757,461 789,461C826,461 842,460 871,445C966,395 990,231 864,220C838,218 705,220 668,220L648,298Z"/><path d="M1041,395L1086,220 1007,220 914,573 994,572 1041,395Z"/><path d="M1211,568L1211,565 1135,392 1043,391 1211,568Z"/><path d="M1059,375L1051,384C1053,386 1052,384 1055,382C1056,382 1057,381 1058,380L1289,222C1291,221 1291,221 1292,220C1283,218 1255,219 1244,219C1236,219 1228,219 1220,219C1205,219 1205,215 1188,236C1167,260 1138,288 1118,312C1104,329 1076,357 1059,375Z"/><path d="M1541,572C1545,562 1549,541 1552,528C1561,495 1627,234 1628,220L1550,220C1545,226 1527,308 1523,324C1520,338 1500,424 1497,428L1403,220 1324,220 1236,573 1314,573C1318,564 1362,385 1371,358L1466,573 1541,572Z"/><path d="M2374,300L2373,277 2370,266 2366,257 2360,248 2353,240 2344,233 2327,225 2314,222 2285,219 2185,219 2169,220 2140,225 2119,233 2107,240 2096,248 2076,266 2061,288 2051,311 2013,463 2010,472 2008,486 2008,511 2009,517 2014,532 2019,540 2025,548 2037,559 2049,565 2061,569 2075,572 2089,573 2204,573 2219,572 2249,565 2263,559 2270,554 2281,548 2304,527 2316,511 2326,493 2333,473 2373,311 2374,300ZM2288,314L2288,324 2252,468 2247,478 2242,483 2233,490 2231,490 2229,492 2226,492 2220,494 2113,494 2108,492 2105,492 2098,486 2094,479 2094,466 2129,326 2132,318 2136,312 2138,311 2141,307 2146,303 2148,303 2152,300 2159,298 2272,298 2273,299 2278,300 2282,303 2287,310 2288,314ZM2720,463L2718,472 2717,473 2715,486 2715,505 2718,522 2721,532 2726,540 2732,548 2744,559 2756,565 2768,569 2782,572 2797,573 2911,573 2926,572 2956,565 2970,559 2988,548 3007,532 3019,517 3030,499 3033,493 3040,472 3044,455 3046,438 3045,423 3042,409 3036,396 3029,385 3025,380 3015,371 2999,363 2988,359 2965,354 2940,352 2892,353 2881,354 2856,353 2846,349 2840,343 2838,339 2837,335 2837,327 2839,318 2845,310 2854,304 2860,301 2875,298 3075,298 3078,292 3080,282 3082,278 3084,269 3092,244 3097,223 3097,220 3072,220 3064,219 3006,219 2998,220 2892,219 2876,220 2847,225 2827,233 2814,240 2803,248 2783,266 2768,288 2758,311 2755,323ZM2906,432L2928,432 2942,434 2950,438 2956,445 2957,448 2958,452 2958,460 2954,472 2951,477 2947,482 2939,488 2931,492 2928,492 2922,494 2825,494 2820,492 2817,492 2811,488 2806,482 2804,474 2804,466 2808,455 2811,452 2813,448 2824,438 2835,434 2850,432 2880,432 2888,433 2898,432ZM1943,563L1958,494 1764,494 1759,492 1756,492 1748,486 1743,474 1743,469 1748,455 1752,448 1761,440 1770,435 1789,432 1853,433 1861,432 1879,432 1903,429 1924,423 1938,417 1957,406 1975,392 1994,371 2008,347 2017,323 2021,300 2021,288 2016,266 2012,257 2006,248 1999,240 1990,233 1974,225 1947,220 1931,219 1883,219 1875,220 1759,219 1751,220 1726,220 1723,230 1710,292 1709,293 1709,297 1710,298 1909,298 1922,301 1931,307 1933,310 1935,318 1933,327 1931,331 1921,343 1913,349 1901,353 1875,354 1865,353 1817,352 1791,354 1765,359 1733,371 1711,385 1699,396 1687,409 1677,423 1673,431 1668,438 1659,463 1657,472 1654,493 1654,505 1657,522 1661,532 1668,544 1678,554 1684,559 1695,565 1707,569 1721,572 1736,573 1941,573 1942,568ZM2650,563L2665,494 2471,494 2464,492 2457,488 2454,484 2451,477 2450,469 2455,455 2459,448 2471,438 2481,434 2496,432 2526,432 2534,433 2586,432 2610,429 2631,423 2645,417 2664,406 2682,392 2701,371 2715,347 2720,335 2727,311 2728,288 2724,266 2713,248 2706,240 2697,233 2681,225 2654,220 2638,219 2590,219 2582,220 2466,219 2458,220 2433,220 2430,230 2417,292 2416,293 2416,297 2417,298 2616,298 2624,299 2630,301 2638,307 2640,310 2642,318 2640,327 2638,331 2629,343 2620,349 2608,353 2582,354 2572,353 2524,352 2498,354 2472,359 2440,371 2425,380 2406,396 2394,409 2384,423 2372,446 2366,463 2364,472 2361,493 2361,505 2364,522 2368,532 2370,536 2382,551 2391,559 2402,565 2428,572 2443,573 2648,573 2649,568Z"/></g>
+      <g fill="#f3b647"><path d="M58,744C53,744 54,743 53,748C58,752 710,750 778,750L1471,750C1499,750 1499,752 1501,747C1499,743 1499,744 1492,744L403,744C341,744 280,744 219,744C187,744 156,744 125,744L58,744Z"/><path d="M1653,744C1647,744 1648,743 1647,748C1653,752 2299,750 2374,750C2448,750 3091,752 3097,748C3096,743 3097,744 3090,744C3086,744 3076,744 3069,744C2620,745 2168,743 1720,744L1653,744Z"/></g>
+      <path fill="#f5ae1a" stroke="#704d33" stroke-width="3" d="M1535,737C1535,737 1536,738 1536,738L1545,747C1551,753 1570,773 1575,776L1615,737 1535,737Z"/>
+      <circle cx="1608" cy="131" r="50" fill="url(#spkn-orb)" stroke="#1b1918" stroke-width="2"/>
     </symbol>
   </defs>
 </svg>
@@ -272,7 +251,7 @@ function showBigLogo(){
   if(activeLogo){activeLogo.remove();activeLogo=null;}
   var el=document.createElement("div");
   el.className="spkn-fx";
-  el.innerHTML='<svg viewBox="0 0 260 88"><use href="#spkn-logo"/></svg>';
+  el.innerHTML='<svg viewBox="0 0 3113 790"><use href="#spkn-logo"/></svg>';
   document.body.appendChild(el);
   activeLogo=el;
   var an=el.animate([
@@ -295,7 +274,7 @@ function start(){
 }
 function home(){
   meta.textContent=Q.length+" soal · "+(Q.length*10)+" poin";
-  app.innerHTML='<section class="card hero"><h1>Kuis SPKN 2026</h1><p>Peraturan BPK No 1 2026 yang telah diubah dengan Peraturan BPK No 7 tahun 2026</p><div class="row"><button class="btn" id="go">Mulai kuis</button></div></section>';
+  app.innerHTML='<section class="card hero"><h1>Kuis SPKN 2026</h1><p>Uji pemahaman Anda tentang dasar-dasar Standar Pemeriksaan Keuangan Negara (SPKN) 2026, yaitu Peraturan BPK Nomor 1 Tahun 2026 sebagaimana telah diubah dengan Peraturan BPK Nomor 7 Tahun 2026.</p><p>Kuis ini terdiri atas '+Q.length+' soal pilihan ganda. Setiap jawaban benar bernilai 10 poin, sehingga nilai maksimal '+(Q.length*10)+'. Pembahasan singkat langsung muncul setelah Anda menjawab.</p><div class="row"><button class="btn" id="go">Mulai kuis</button></div></section>';
   document.getElementById("go").onclick=start;
 }
 function render(){
