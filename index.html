@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis SPKN 2026</title>
+<meta name="claude:search" content="Kuis pilihan ganda interaktif berisi 10 soal dasar tentang Peraturan BPK Nomor 1 Tahun 2026 (SPKN 2026), bernilai 10 poin per soal. Pengguna memilih jawaban, mendengar nada benar atau salah, dan langsung membaca pembahasan. Di akhir muncul skor poin dan daftar soal yang salah. Tampilan berwarna cerah bergaya stiker, mirip aplikasi kuis belajar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: satu kolom sempit, kartu soal di tengah, progres 30 segmen di atas */
+:root{
+  --bg:#fff1c9; --card:#ffffff; --ink:#1f1747; --mute:#5f5a86; --line:#e4defa;
+  --accent:#7c3aed; --accent-ink:#ffffff; --gold:#f59e0b;
+  --ok:#12a150; --ok-bg:#dcfce7; --bad:#e11d48; --bad-bg:#ffe4ea;
+  --display:"Source Serif 4",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--mute);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+<div class="wrap">
+  <div class="brand"><span>Badan Renvaja PKN · Pusat Anjak</span><span id="meta">&nbsp;</span><button class="snd" id="snd" type="button" aria-pressed="false">Suara: nyala</button></div>
+  <main id="app"></main>
+</div>
+
+<style>
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero p{color:var(--mute);margin:0 0 18px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.cats li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+
+<style>
+.bar{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-bottom:14px}
+.bar i{height:6px;border-radius:3px;background:var(--line)}
+.bar i.ok{background:var(--ok)} .bar i.bad{background:var(--bad)} .bar i.now{background:var(--gold)}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.tag{color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.q{font-size:23px;margin-bottom:20px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--mute)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)} .opt.ok .k{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)} .opt.bad .k{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--bg);border-left:4px solid var(--accent)}
+.fb.ok{border-color:var(--ok)} .fb.bad{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.hint{font-size:14px;color:var(--mute)}
+@media (max-width:480px){.q{font-size:20px}.card{padding:20px 16px}.hint{display:none}}
+</style>
+
+<style>
+.score{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px}
+.score b{font:700 64px/1 var(--display);color:var(--accent)}
+.score span{font-size:22px;color:var(--mute)}
+.res p{margin:0 0 20px;color:var(--mute)}
+.cb{display:grid;gap:10px;margin:0 0 26px}
+.cb div{display:grid;grid-template-columns:190px 1fr 44px;gap:10px;align-items:center;font-size:15px}
+.cb .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.cb .t i{display:block;height:100%;background:var(--accent)}
+.cb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rv{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:12px}
+.rv li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.rv .a{color:var(--ok);font-weight:600}
+.rv .y{color:var(--bad)}
+@media (max-width:480px){.cb div{grid-template-columns:110px 1fr 40px}}
+</style>
+
+<style>
+body{background:linear-gradient(135deg,#fff1c9 0%,#ffd9ec 45%,#d6e8ff 100%) fixed}
+.brand{color:#4c3f91;font-weight:600;align-items:center}
+.snd{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;box-shadow:2px 2px 0 var(--ink)}
+.snd:active{transform:translate(2px,2px);box-shadow:none}
+.card{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:22px}
+.hero h1{font-size:42px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.hero p{color:var(--ink)}
+.cats li{background:var(--c);color:#fff;border:0;font-weight:600}
+.btn{background:#7c3aed;color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px;font-weight:700;transition:transform .1s,box-shadow .1s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{box-shadow:none}
+.btn.alt{background:#fff;color:var(--ink)}
+.bar i{height:10px;border-radius:5px;background:#ddd6f7}
+.bar i.ok{background:#12a150}.bar i.bad{background:#e11d48}.bar i.now{background:#f59e0b}
+.top{color:var(--ink);font-weight:600}
+.tag{background:var(--c,#7c3aed);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+.q{font-size:24px}
+.opt{border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;transition:transform .1s,box-shadow .1s,background .15s}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);border-color:var(--ink);background:#f6f0ff}
+.opt .k{border:0;color:#fff;font-weight:700;width:30px;height:30px}
+.opts li:nth-child(1) .k{background:#f43f5e}.opts li:nth-child(2) .k{background:#d97706}
+.opts li:nth-child(3) .k{background:#0284c7}.opts li:nth-child(4) .k{background:#7c3aed}
+.opts li .opt.ok{background:var(--ok-bg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok);animation:pop .4s}
+.opts li .opt.ok .k{background:var(--ok)}
+.opts li .opt.bad{background:var(--bad-bg);border-color:var(--bad);box-shadow:3px 3px 0 var(--bad);animation:shake .4s}
+.opts li .opt.bad .k{background:var(--bad)}
+.opt:disabled:not(.ok):not(.bad){opacity:.55;box-shadow:none}
+.fb{border:2.5px solid var(--ink);border-left-width:9px;background:#fff;border-radius:12px}
+.fb.ok{border-left-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.hint{color:var(--mute)}
+.score b{font-size:80px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score span{color:var(--ink)}
+.res p{color:var(--ink);font-weight:600}
+.res .sub{margin:0 0 18px;font-weight:400;color:var(--mute)}
+.cb .t{height:14px;border:2px solid var(--ink);border-radius:7px;background:#fff}
+.cb .t i{border-radius:0}
+.rv li{border:2px solid var(--ink);background:#fff;border-radius:12px}
+.cf{position:fixed;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:50}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (max-width:480px){.hero h1{font-size:34px}.brand{flex-wrap:wrap}}
+</style>
+<script>
+// Format data: [kategori, pertanyaan, jawaban benar, [3 pengecoh], pembahasan]
+var Q=[
+[
+"Peraturan & ketentuan umum",
+"Peraturan BPK Nomor 1 Tahun 2026 tentang Standar Pemeriksaan Keuangan Negara (SPKN 2026) ditetapkan untuk menyempurnakan dan menggantikan peraturan sebelumnya, yaitu ___.",
+"Peraturan BPK Nomor 1 Tahun 2017",
+[
+"Undang-Undang Nomor 15 Tahun 2004",
+"Peraturan BPK Nomor 1 Tahun 2007",
+"Undang-Undang Nomor 15 Tahun 2006"
+],
+"Dasar: bagian Menimbang huruf b dan Pasal 8. Peraturan BPK Nomor 1 Tahun 2017 dicabut dan dinyatakan tidak berlaku."
+],
+[
+"Peraturan & ketentuan umum",
+"Peraturan BPK Nomor 1 Tahun 2026 menyusun SPKN ke dalam tujuh bagian lampiran standar yang mencakup Standar Umum, Pelaksanaan, Pelaporan, Keuangan, Kinerja, DTT Kepatuhan, serta ___.",
+"Standar Pemeriksaan DTT Investigatif",
+[
+"Kerangka Konseptual Pemeriksaan",
+"Standar Penghitungan Kerugian Negara",
+"Standar Pengendalian Mutu Kelembagaan"
+],
+"Dasar: Pasal 3 ayat (1). Ketujuh standar adalah huruf a sampai g, dan yang ketujuh adalah Standar Pemeriksaan DTT Investigatif (Lampiran VII)."
+],
+[
+"Peraturan & ketentuan umum",
+"Komite SPKN yang dibentuk oleh BPK dalam Peraturan BPK Nomor 1 Tahun 2026 memiliki tugas utama untuk ___.",
+"mengevaluasi penerapan SPKN dan mengembangkan SPKN",
+[
+"melakukan pemeriksaan lanjutan terhadap temuan berindikasi pidana",
+"menyetujui penghentian pemeriksaan pada kementerian dan lembaga",
+"menjatuhkan sanksi etik kepada pemeriksa yang melanggar standar"
+],
+"Dasar: Pasal 5 ayat (1). Komite melaporkan hasilnya kepada BPK paling sedikit 1 kali dalam 1 tahun (Pasal 6)."
+],
+[
+"Standar Umum",
+"Pemeriksa wajib menerapkan sikap skeptisisme profesional secara khusus ketika menemukan kondisi berikut selama pemeriksaan, KECUALI ___.",
+"laporan keuangan disusun tepat waktu sesuai standar akuntansi yang berlaku",
+[
+"terdapat bukti pemeriksaan yang bertentangan dengan bukti lain yang telah diperoleh",
+"terdapat keadaan yang mengindikasikan adanya kecurangan dan/atau ketidakpatutan",
+"timbul pertanyaan mengenai keandalan dokumen dan tanggapan permintaan keterangan"
+],
+"Dasar: Standar Umum paragraf 39. Empat pemicunya adalah bukti yang bertentangan, keraguan atas keandalan dokumen, indikasi kecurangan atau ketidakpatutan, dan kemungkinan perlunya prosedur tambahan."
+],
+[
+"Standar Umum",
+"Dalam hal pemenuhan dan pembuktian kompetensi profesional pemeriksa, SPKN 2026 memberikan fleksibilitas melalui pengakuan atas ___.",
+"sertifikat profesional dari lembaga berwenang atau dokumen lain yang menyatakan keahlian",
+[
+"surat rekomendasi pribadi dari pimpinan entitas yang pernah diperiksa",
+"ijazah pendidikan dasar tanpa perlu pengembangan profesional berkelanjutan",
+"lama masa kerja pemeriksa secara kuantitatif tanpa perlu pelatihan lanjutan"
+],
+"Dasar: Standar Umum paragraf 53 dan 54. Kompetensi mencakup pendidikan dan pengalaman, dan tidak hanya diukur dari lamanya pengalaman."
+],
+[
+"Standar Umum",
+"Terkait temuan indikasi awal kecurangan dalam Standar Umum SPKN 2026, batasan kewenangan pemeriksa adalah ___.",
+"tidak berwenang menyatakan kecurangan telah terjadi karena merupakan ranah hukum",
+[
+"hanya dapat melaporkan indikasi kecurangan setelah mendapat persetujuan entitas",
+"wajib mengabaikan seluruh indikasi kecurangan agar fokus pada kewajaran angka",
+"berwenang menjatuhkan putusan pidana apabila kerugian negara sudah pasti"
+],
+"Dasar: Standar Umum paragraf 68. Pemeriksa hanya berkepentingan pada indikasi awal kecurangan yang berdampak material terhadap opini atau kesimpulan."
+],
+[
+"Pelaksanaan",
+"Dalam Standar Pelaksanaan Pemeriksaan SPKN 2026, penyusunan rencana tahunan pemeriksaan, penentuan harapan penugasan, dan tujuan pemeriksaan BPK harus berpedoman pada ___.",
+"Rencana Strategis (Renstra) BPK",
+[
+"permintaan tertulis dari pimpinan entitas yang akan diperiksa",
+"hasil survei internal pegawai kantor akuntan publik",
+"anggaran belanja rutin kementerian yang memiliki nilai tertinggi"
+],
+"Dasar: Standar Pelaksanaan paragraf 7, bagian Hubungan Pemeriksaan BPK dengan Perencanaan Strategis."
+],
+[
+"Pelaksanaan",
+"Dalam hal terdapat kondisi yang tidak memungkinkan suatu pemeriksaan untuk dilanjutkan, kewajiban institusi yang melakukan pemeriksaan setelah menghentikan pemeriksaan adalah ___.",
+"mengomunikasikan secara tertulis alasan penghentian pemeriksaan kepada entitas yang diperiksa",
+[
+"menghapus seluruh kertas kerja pemeriksaan yang telah dikumpulkan",
+"mengenakan sanksi denda administratif secara langsung kepada bendahara entitas",
+"menerbitkan opini Wajar Tanpa Pengecualian secara otomatis"
+],
+"Dasar: Standar Pelaksanaan paragraf 46 dan 47."
+],
+[
+"Pelaporan",
+"Menurut Standar Pelaporan Pemeriksaan SPKN 2026, tujuan utama BPK memantau secara periodik tindak lanjut rekomendasi hasil pemeriksaan adalah ___.",
+"meningkatkan efektivitas pelaporan serta membantu lembaga perwakilan dan pemerintah memperbaiki tata kelola",
+[
+"mengambil alih fungsi pengawasan harian yang dijalankan oleh manajemen entitas",
+"menggantikan kewajiban entitas dalam menyusun laporan keuangan tahunan",
+"menentukan besaran anggaran operasional tahunan bagi entitas yang diperiksa"
+],
+"Dasar: Standar Pelaporan paragraf 10. Hasil pemantauan juga dapat menjadi bukti atas nilai dan kebermanfaatan hasil pemeriksaan BPK."
+],
+[
+"Keuangan",
+"Dalam Standar Pemeriksaan Keuangan SPKN 2026, pernyataan opini mengenai tingkat kewajaran informasi laporan keuangan didasarkan pada empat kriteria, yaitu kesesuaian standar akuntansi, kecukupan pengungkapan, kepatuhan peraturan perundang-undangan, serta ___.",
+"efektivitas sistem pengendalian intern",
+[
+"ada atau tidaknya tuntutan ganti rugi terhadap pihak ketiga",
+"tingkat kepuasan masyarakat atas pelayanan publik entitas",
+"pencapaian indikator keekonomian dan efisiensi program"
+],
+"Dasar: Standar Pemeriksaan Keuangan paragraf 6, huruf (a) sampai (d), sejalan dengan UU 15 Tahun 2004."
+]
+];
+var CATS=["Peraturan & ketentuan umum", "Standar Umum", "Pelaksanaan", "Pelaporan", "Keuangan"];
+var CC=["#7c3aed","#0369a1","#c2410c","#047857","#be185d","#a16207","#b91c1c"];
+var AC=null,muted=false,COL=["#f43f5e","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];
+function note(f,t0,d,type,vol,f2){var t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.05)}
+function sfx(k){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  if(k==="ok"){note(659.25,0,.14,"triangle",.25);note(880,.1,.14,"triangle",.25);note(1318.5,.2,.3,"triangle",.22)}
+  else if(k==="bad"){note(220,0,.18,"sawtooth",.16,160);note(150,.16,.35,"sawtooth",.16,90)}
+  else if(k==="win"){[523.25,659.25,783.99,1046.5,1318.5].forEach(function(f,i){note(f,i*.12,.25,"triangle",.25)});note(1046.5,.65,.6,"triangle",.2)}
+  else if(k==="meh"){[392,349.23,293.66].forEach(function(f,i){note(f,i*.18,.3,"triangle",.22)})}
+}catch(e){}}
+function burst(x,y,n,spread){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(var i=0;i<n;i++){(function(i){var e=document.createElement("i");e.className="cf";e.style.left=x+"px";e.style.top=y+"px";e.style.background=COL[i%COL.length];document.body.appendChild(e);var a=Math.random()*Math.PI*2,r=40+Math.random()*spread,dx=Math.cos(a)*r,dy=Math.sin(a)*r-40;var an=e.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+dx+"px,"+(dy+130)+"px) rotate("+Math.round(Math.random()*720)+"deg)",opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"});an.onfinish=function(){e.remove()}})(i)}}
+var app=document.getElementById("app"),meta=document.getElementById("meta");
+var S;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function start(){
+  S={i:0,res:[],items:Q.map(function(q){var o=shuffle([q[2]].concat(q[3]));return {c:q[0],q:q[1],o:o,a:o.indexOf(q[2]),e:q[4],pick:null}})};
+  render();
+}
+function home(){
+  meta.textContent=Q.length+" soal · "+(Q.length*10)+" poin";
+  app.innerHTML='<section class="card hero"><h1>Kuis SPKN 2026</h1><p>'+Q.length+' soal pilihan ganda tentang dasar-dasar Peraturan BPK Nomor 1 Tahun 2026. Tiap jawaban benar bernilai 10 poin, jadi nilai tertinggi '+(Q.length*10)+'. Setiap jawaban langsung diberi pembahasan beserta dasar pasal atau paragrafnya.</p><ul class="cats">'+CATS.map(function(c,i){return '<li style="--c:'+CC[i%CC.length]+'">'+esc(c)+"</li>"}).join("")+'</ul><div class="row"><button class="btn" id="go">Mulai kuis</button></div></section>';
+  document.getElementById("go").onclick=start;
+}
+function render(){
+  var it=S.items[S.i],done=it.pick!==null;
+  meta.textContent="Soal "+(S.i+1)+" dari "+Q.length;
+  var bar=S.items.map(function(x,k){var c=x.pick===null?(k===S.i?"now":""):(x.pick===x.a?"ok":"bad");return '<i class="'+c+'"></i>'}).join("");
+  var opts=it.o.map(function(t,k){
+    var c=done?(k===it.a?"ok":(k===it.pick?"bad":"")):"";
+    return '<li><button class="opt '+c+'" data-k="'+k+'"'+(done?" disabled":"")+'><span class="k">'+"ABCD"[k]+'</span><span>'+esc(t)+'</span></button></li>';
+  }).join("");
+  var fb=done?'<div class="fb '+(it.pick===it.a?"ok":"bad")+'" role="status"><b>'+(it.pick===it.a?"Benar.":"Belum tepat.")+'</b>'+esc(it.e)+'</div>':"";
+  var last=S.i===Q.length-1;
+  app.innerHTML='<section class="card"><div class="bar" aria-hidden="true" style="grid-template-columns:repeat('+Q.length+',1fr)">'+bar+'</div><div class="top"><span class="tag" style="--c:'+CC[CATS.indexOf(it.c)%CC.length]+'">'+esc(it.c)+'</span><span>'+S.items.filter(function(x){return x.pick!==null&&x.pick===x.a}).length*10+' poin</span></div><h2 class="q">'+esc(it.q)+'</h2><ul class="opts">'+opts+'</ul>'+fb+'<div class="nav"><span class="hint">Tekan A–D untuk memilih, Enter untuk lanjut</span><button class="btn" id="nx"'+(done?"":" disabled")+'>'+(last?"Lihat hasil":"Soal berikutnya")+'</button></div></section>';
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+  document.getElementById("nx").onclick=next;
+  if(done)document.getElementById("nx").focus();
+}
+function pick(k){var it=S.items[S.i];if(it.pick!==null)return;var b=app.querySelector('.opt[data-k="'+k+'"]'),r=b?b.getBoundingClientRect():null;it.pick=k;render();var ok=k===it.a;sfx(ok?"ok":"bad");if(ok&&r)burst(r.left+r.width/2,r.top+r.height/2,24,160)}
+function next(){if(S.items[S.i].pick===null)return;if(S.i===Q.length-1){result()}else{S.i++;render();window.scrollTo(0,0)}}
+function result(){
+  meta.textContent="Hasil";
+  var n=S.items.filter(function(x){return x.pick===x.a}).length;
+  var msg=n>=Q.length*0.9?"Nilai sempurna atau nyaris sempurna. Pemahaman Anda atas SPKN 2026 sangat kuat.":n>=Q.length*0.7?"Bagus. Tinggal mengulang beberapa bagian.":n>=Q.length*0.5?"Cukup. Baca ulang bahan, lalu coba lagi.":"Masih perlu pendalaman. Baca ulang Standar Umum dan pasal-pasal peraturannya.";
+  var cb=CATS.map(function(c,ci){var a=S.items.filter(function(x){return x.c===c}),b=a.filter(function(x){return x.pick===x.a}).length;return '<div><span>'+esc(c)+'</span><span class="t"><i style="width:'+Math.round(b/a.length*100)+'%;background:'+CC[ci%CC.length]+'"></i></span><em>'+b+'/'+a.length+'</em></div>'}).join("");
+  var wrong=S.items.filter(function(x){return x.pick!==x.a});
+  var rv=wrong.length?'<h2 style="font-size:20px;margin-bottom:12px">Soal yang perlu diulang</h2><ul class="rv">'+wrong.map(function(x){return '<li><b>'+esc(x.q)+'</b><br><span class="y">Jawaban Anda: '+esc(x.o[x.pick])+'</span><br><span class="a">Yang benar: '+esc(x.o[x.a])+'</span><br>'+esc(x.e)+'</li>'}).join("")+'</ul>':'<p>Semua jawaban benar.</p>';
+  app.innerHTML='<section class="card res"><h2>Hasil kuis</h2><div class="score"><b>'+(n*10)+'</b><span>poin dari '+(Q.length*10)+'</span></div><p class="sub">'+n+' dari '+Q.length+' soal dijawab benar, masing-masing bernilai 10 poin.</p><p>'+msg+'</p><div class="cb">'+cb+'</div>'+rv+'<button class="btn" id="again">Ulangi kuis</button></section>';
+  document.getElementById("again").onclick=start;
+  if(n>=Q.length*0.7){sfx("win");for(var q=0;q<4;q++)(function(q){setTimeout(function(){burst(innerWidth*(.2+.2*q),160,34,240)},q*220)})(q)}else sfx("meh");
+  window.scrollTo(0,0);
+}
+document.addEventListener("keydown",function(e){
+  if(!S||!document.getElementById("nx"))return;
+  var k="abcd".indexOf(e.key.toLowerCase());
+  if(e.key.length===1&&k>-1)pick(k);
+  else if(e.key==="Enter"&&S.items[S.i].pick!==null&&document.activeElement.id!=="nx"){e.preventDefault();next()}
+});
+var sb=document.getElementById("snd");sb.onclick=function(){muted=!muted;sb.textContent=muted?"Suara: mati":"Suara: nyala";sb.setAttribute("aria-pressed",muted?"true":"false");if(!muted)sfx("ok")};
+home();
+</script>
+</body>
+</html>
